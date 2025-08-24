@@ -1,0 +1,13 @@
+services:
+  - type: worker
+    name: lfg-discord-bot
+    env: node
+    runtime: node
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+    autoDeploy: false
